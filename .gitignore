@@ -1,0 +1,10 @@
+data/
+results/
+models/
+cellpose_models/
+__pycache__/
+*.pyc
+*.pt
+*.pth
+.vscode/
+.ipynb_checkpoints/

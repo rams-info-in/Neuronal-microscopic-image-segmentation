@@ -1,0 +1,19 @@
+# Python 3.10 environment used for all reported results.
+#
+# PyTorch is installed separately so that the CUDA build is chosen explicitly
+# (a plain "pip install torch" on Windows can give a CPU-only build). Used here: 2.14.1 with CUDA 13.0:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu130
+#
+# Then:  pip install -r requirements.txt
+
+segmentation-models-pytorch==0.6.0
+cellpose==4.2.1.1
+albumentations>=2.0
+numpy
+scipy
+pandas
+scikit-learn
+pyyaml
+pillow
+openpyxl
+tqdm

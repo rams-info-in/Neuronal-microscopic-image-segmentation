@@ -1,0 +1,14 @@
+# Experiment queue for scripts/run_queue.py
+# Order: every model for the first fold, then every model for the next fold.
+folds: [role_1]            # add role_2 here later, or run:  python scripts/run_queue.py --folds role_2
+
+models:                    # name is used in the run name; overrides are passed to train.py as --set
+  - {name: unet,          overrides: ["model.arch=Unet"]}
+  - {name: fpn,           overrides: ["model.arch=FPN"]}
+  - {name: deeplabv3plus, overrides: ["model.arch=DeepLabV3Plus"]}
+  - {name: unetplusplus,  overrides: ["model.arch=UnetPlusPlus"]}
+
+common_overrides: []       # --set values applied to every run (max epochs etc. come from configs/base.yaml)
+
+max_crash_retries: 2       # unexpected errors (exit code 1): re-run the same command, which resumes from last.pt
+retry_oom_with_half_batch: true   # CUDA out of memory (exit code 3): retry once with half the batch size (minimum 2)

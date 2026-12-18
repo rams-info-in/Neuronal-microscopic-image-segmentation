@@ -1,0 +1,33 @@
+# Central configuration for one training run.
+# Override any value from the command line:
+# python scripts/train.py --set model.arch=FPN --set data.split_col=role_2
+
+seed: 42
+output_dir: results/runs
+
+data:
+  manifest: data/manifest.csv
+  split_col: role_1          # role_1 or role_2
+  crop: 256
+  crops_per_image: 4
+  cell_crop_prob: 0.7
+  normalize: imagenet        # imagenet | percentile
+
+model:
+  arch: Unet                 # Unet | UnetPlusPlus | FPN | DeepLabV3Plus
+  encoder: resnet34
+  encoder_weights: imagenet  # imagenet | none
+
+loss:
+  name: bce_dice             # bce | dice | bce_dice | tversky | focal
+
+train:
+  batch_size: 4
+  max_epochs: 50
+  patience: 10
+  lr: 0.0001
+  weight_decay: 0.0001
+  amp: true
+  require_cuda: true         # stop instead of silently training on CPU
+  num_workers: 0             # recommended: RAM cache + Windows
+  noise_prob: 0.3
